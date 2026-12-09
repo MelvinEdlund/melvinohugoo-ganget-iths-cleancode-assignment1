@@ -66,6 +66,16 @@ Betyget är **individuellt**, även om ni jobbar i par. Underlaget är koden, te
 | 7 Anti-patterns | 8, 14 |
 | Reflektion | VG1, och 2, 3 delvis genom motiveringarna |
 
+## Fräsch upp minnet
+
+Ni har gått hela utbildningen och kan det här, men det kan vara bra att repetera. Marcus har animationer och guider från sin andra kurs som passar rakt av. De är märkta CLO26, men innehållet är detsamma:
+
+- **Hela kursmaterialet:** https://marcusjobb.github.io/YRGO-CLO26-Portal/
+- **SOLID** (SRP, OCP, LSP, ISP, DIP i fem animationer): https://marcusjobb.github.io/YRGO-CLO26-Portal/solid-guide.html
+- **TDD:** https://marcusjobb.github.io/YRGO-CLO26-Portal/tdd-guide.html
+- **Ren kod** (refaktorering, magiska tal, kodgranskning): https://marcusjobb.github.io/YRGO-CLO26-Portal/ren-kod-guide.html
+- **Designmönster** (Factory, Repository med flera): https://marcusjobb.github.io/YRGO-CLO26-Portal/designmonster-guide.html
+
 ## Om data och databas
 
 Appen har **ingen databas**. Kunder och anteckningar ligger i en lista i minnet (`Store.cs`), och datan nollställs varje gång appen startas om. Det är med flit: ni ska slippa installera och konfigurera något, och kunna köra `dotnet run` direkt.
