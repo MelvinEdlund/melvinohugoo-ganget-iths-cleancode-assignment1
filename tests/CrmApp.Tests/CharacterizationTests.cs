@@ -1,18 +1,17 @@
 namespace CrmApp.Tests;
 
-[Collection("Store")]
 public class CharacterizationTests
 {
-    private readonly CrmService _svc = new();
+    private readonly CrmService _svc;
 
     public CharacterizationTests()
     {
-        Store.Customers = new List<Customer>
+        var customers = new List<Customer>
         {
             new Customer { Id = 1, Name = "Anna", Email = "anna@example.test", Status = "Active", DealValue = 100 },
             new Customer { Id = 2, Name = "Bo", Email = "bo@example.test", Status = "Active", DealValue = 200 },
         };
-        Store.Notes = new List<Note>();
+        _svc = new CrmService(new InMemoryCrmRepository(customers, new List<Note>()));
     }
 
     [Fact]
