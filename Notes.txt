@@ -1,0 +1,5 @@
+Tre Konstiga Fynd:
+1. Sortera knappen borde försvinna och det ska sorteras direkt man valt namn, företag eller värde från dropdownlistan.
+2. Arkivera och radera knappen fungerar inte.
+3. Otydligt vad siffran i ny kund gör.
+4. går inte att skapa en ny kund.
