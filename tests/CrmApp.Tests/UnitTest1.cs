@@ -118,9 +118,16 @@ public class CrmServiceTests
     }
 
     [Fact]
-    public void Archiving_a_premium_customer_is_not_supported()
+    public void Archiving_a_premium_customer_does_not_change_status()
     {
-        Assert.Throws<NotSupportedException>(() => _svc.Archive(2));
+        var customer = new PremiumCustomer
+        {
+            Status = "Lead"
+        };
+
+        customer.Archive();
+
+        Assert.Equal("Lead", customer.Status);
     }
 
     [Fact]

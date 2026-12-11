@@ -1,3 +1,4 @@
+
 namespace CrmApp;
 
 public class Customer
@@ -10,18 +11,20 @@ public class Customer
     public string Status { get; set; } = "Lead";
     public double DealValue { get; set; }
 
+    public virtual bool CanArchive => true;
+
     public virtual void Archive()
     {
-        Status = "Arkiverad";
+        if (CanArchive)
+        {
+            Status = "Arkiverad";
+        }
     }
 }
 
 public class PremiumCustomer : Customer
 {
-    public override void Archive()
-    {
-        throw new NotSupportedException("Premiumkunder kan inte arkiveras");
-    }
+    public override bool CanArchive => false;
 }
 
 public class Note
