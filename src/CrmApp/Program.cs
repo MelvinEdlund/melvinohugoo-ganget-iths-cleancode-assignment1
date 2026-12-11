@@ -1,8 +1,13 @@
+using CrmApp;
 using CrmApp.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddSingleton<IPricingRule, StandardPricingRule>();
+builder.Services.AddSingleton<IPricingRule, PremiumPricingRule>();
+builder.Services.AddSingleton<IPricingRule, VipPricingRule>();
+builder.Services.AddSingleton<PricingCalculator>();
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
