@@ -3,3 +3,18 @@ Tre Konstiga Fynd:
 2. Arkivera och radera knappen fungerar inte.
 3. Otydligt vad siffran i ny kund gör.
 4. går inte att skapa en ny kund.
+
+Steg 2: Gamla tester
+
+Bra: Standard-pris, Premium-pris, vanlig e-post, sök på företag, totalvärde.
+
+Gröna men fel:
+- VIP 105 kr: borde vara 100 (rabatten dras efter moms)
+- "@" godkänns som e-post
+- Add_after_delete: ger dubbla id
+- Arkivera premium: kastar fel, sidan kraschar
+
+Röda (buggar): sök på namn bryr sig om stora/små bokstäver,
+dubbla id, "anna@" godkänns.
+
+Saknades: tester för Stats, Delete och Archive (vi lade till dem).
