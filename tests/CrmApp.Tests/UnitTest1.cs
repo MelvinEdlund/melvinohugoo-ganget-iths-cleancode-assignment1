@@ -8,7 +8,8 @@ public class PricingTests
     {
         new StandardPricingRule(),
         new PremiumPricingRule(),
-        new VipPricingRule()
+        new VipPricingRule(),
+        new StudentPricingRule()
     });
 
     [Fact]
@@ -39,6 +40,16 @@ public class PricingTests
         var result = _calculator.Calculate(customer, 100);
 
         Assert.Equal(105, result);
+    }
+
+    [Fact]
+    public void Student_customer_gets_fifteen_percent_off_before_vat()
+    {
+        var customer = new Customer { Type = "Student" };
+
+        var result = _calculator.Calculate(customer, 100);
+
+        Assert.Equal(106.25, result);
     }
 }
 

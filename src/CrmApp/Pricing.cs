@@ -36,6 +36,16 @@ public class VipPricingRule : IPricingRule
     }
 }
 
+public class StudentPricingRule : IPricingRule
+{
+    public string CustomerType => "Student";
+
+    public double Calculate(double price)
+    {
+        return (price - price * 0.15) * (1 + PricingCalculator.VatRate);
+    }
+}
+
 public class PricingCalculator
 {
     public const double VatRate = 0.25;

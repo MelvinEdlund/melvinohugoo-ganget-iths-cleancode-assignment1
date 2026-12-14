@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<IPricingRule, StandardPricingRule>();
 builder.Services.AddSingleton<IPricingRule, PremiumPricingRule>();
 builder.Services.AddSingleton<IPricingRule, VipPricingRule>();
+builder.Services.AddSingleton<IPricingRule, StudentPricingRule>();
 builder.Services.AddSingleton<PricingCalculator>();
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
