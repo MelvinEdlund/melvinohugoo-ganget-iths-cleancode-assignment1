@@ -9,6 +9,8 @@ builder.Services.AddSingleton<IPricingRule, PremiumPricingRule>();
 builder.Services.AddSingleton<IPricingRule, VipPricingRule>();
 builder.Services.AddSingleton<IPricingRule, StudentPricingRule>();
 builder.Services.AddSingleton<PricingCalculator>();
+builder.Services.AddSingleton<ICrmRepository>(_ => new InMemoryCrmRepository(Store.Customers, Store.Notes));
+builder.Services.AddScoped<ICrmService, CrmService>();
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
