@@ -76,7 +76,9 @@ public class CrmService : ICrmService, INoteService
     public List<Customer> Search(string q)
     {
         return _repo.Customers
-            .Where(c => c.Name.Contains(q) || c.Company.ToLower().Contains(q.ToLower()))
+            .Where(c =>
+                c.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                c.Company.Contains(q, StringComparison.OrdinalIgnoreCase))
             .ToList();
     }
 
