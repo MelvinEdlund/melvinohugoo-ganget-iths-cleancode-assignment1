@@ -63,6 +63,8 @@ public class PricingCalculator
         _rules = rules.ToDictionary(rule => rule.CustomerType, StringComparer.Ordinal);
     }
 
+    public IEnumerable<string> CustomerTypes => _rules.Keys;
+
     public double Calculate(Customer customer, double price)
     {
         if (_rules.TryGetValue(customer.Type, out var rule))
