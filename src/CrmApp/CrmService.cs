@@ -22,8 +22,6 @@ public class CrmService : ICrmService
 {
     private readonly ICrmRepository _repo;
 
-    public CrmService() : this(new InMemoryCrmRepository(Store.Customers, Store.Notes)) { }
-
     public CrmService(ICrmRepository repo)
     {
         _repo = repo;
