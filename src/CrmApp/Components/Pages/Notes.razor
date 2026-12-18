@@ -1,33 +1,45 @@
 @page "/notes"
 @rendermode InteractiveServer
-@inject ICrmService svc
+@inject INoteService NoteService
+@inject ICrmService CrmService
 
 <PageTitle>Anteckningar</PageTitle>
 
 <h1>Anteckningar och uppföljningar</h1>
 
 <table border="1" cellpadding="4">
-    <tr><th>Kund</th><th>Anteckning</th><th>Förfaller</th><th>Status</th><th></th></tr>
+    <tr>
+        <th>Kund</th>
+        <th>Anteckning</th>
+        <th>Förfaller</th>
+        <th>Status</th>
+        <th></th>
+    </tr>
+
     @foreach (var n in notes)
     {
         <tr>
-            <td>@(svc.GetById(n.CustomerId)!.Name)</td>
+            <td>@(CrmService.GetById(n.CustomerId)?.Name)</td>
             <td>@n.Text</td>
             <td>@n.Due.ToString("yyyy-MM-dd")</td>
             <td>@(n.Due < DateTime.Now && !n.Done ? "FÖRSENAD" : "ok")</td>
-            <td><button @onclick="() => Remove(n.Id)">Ta bort</button></td>
+            <td>
+                <button @onclick="() => Remove(n.Id)">Ta bort</button>
+            </td>
         </tr>
     }
 </table>
 
 <h2>Ny anteckning</h2>
+
 <div>
     <select @bind="customerId">
-        @foreach (var c in svc.GetAll())
+        @foreach (var c in CrmService.GetAll())
         {
             <option value="@c.Id">@c.Name</option>
         }
     </select>
+
     <input placeholder="Text" @bind="text" />
     <input type="date" @bind="due" />
     <button @onclick="Add">Lägg till</button>
@@ -41,19 +53,25 @@
 
     protected override void OnInitialized()
     {
-        notes = svc.GetNotes();
+        notes = NoteService.GetNotes();
     }
 
     private void Add()
     {
-        svc.AddNote(new Note { CustomerId = customerId, Text = text, Due = due });
+        NoteService.AddNote(new Note
+        {
+            CustomerId = customerId,
+            Text = text,
+            Due = due
+        });
+
         text = "";
-        notes = svc.GetNotes();
+        notes = NoteService.GetNotes();
     }
 
     private void Remove(int id)
     {
-        svc.DeleteNote(id);
-        notes = svc.GetNotes();
+        NoteService.DeleteNote(id);
+        notes = NoteService.GetNotes();
     }
 }

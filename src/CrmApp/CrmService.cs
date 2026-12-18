@@ -1,4 +1,12 @@
+
 namespace CrmApp;
+
+public interface INoteService
+{
+    List<Note> GetNotes();
+    void AddNote(Note n);
+    void DeleteNote(int id);
+}
 
 public interface ICrmService
 {
@@ -9,16 +17,13 @@ public interface ICrmService
     void Delete(int id);
     void Archive(int id);
     List<Customer> Search(string q);
-    List<Note> GetNotes();
-    void AddNote(Note n);
-    void DeleteNote(int id);
     double GetTotalValue();
     void SendWelcomeMail(Customer c);
     string Stats();
     string ExportCsv();
 }
 
-public class CrmService : ICrmService
+public class CrmService : ICrmService, INoteService
 {
     private readonly ICrmRepository _repo;
 
@@ -29,12 +34,14 @@ public class CrmService : ICrmService
 
     public List<Customer> GetAll() => _repo.Customers;
 
-    public Customer? GetById(int id) => _repo.Customers.FirstOrDefault(c => c.Id == id);
+    public Customer? GetById(int id) =>
+        _repo.Customers.FirstOrDefault(c => c.Id == id);
 
     public void Add(Customer c)
     {
         if (_repo.Customers.Any(x => x.Email == c.Email))
             throw new InvalidOperationException("E-post finns redan");
+
         c.Id = _repo.Customers.Count + 1;
         _repo.Customers.Add(c);
     }
@@ -43,10 +50,13 @@ public class CrmService : ICrmService
     {
         var old = GetById(c.Id);
         if (old == null) return;
+
         if (c.Email.Contains("@") == false)
             throw new InvalidOperationException("Ogiltig e-post");
+
         if (c.Name == "")
             throw new InvalidOperationException("Namn saknas");
+
         old.Name = c.Name;
         old.Email = c.Email;
         old.Company = c.Company;
@@ -70,6 +80,8 @@ public class CrmService : ICrmService
             .ToList();
     }
 
+    // NoteService functionality
+
     public List<Note> GetNotes() => _repo.Notes;
 
     public void AddNote(Note n)
@@ -83,7 +95,8 @@ public class CrmService : ICrmService
         _repo.Notes.RemoveAll(n => n.Id == id);
     }
 
-    public double GetTotalValue() => _repo.Customers.Sum(c => c.DealValue);
+    public double GetTotalValue() =>
+        _repo.Customers.Sum(c => c.DealValue);
 
     public void SendWelcomeMail(Customer c)
     {
@@ -94,16 +107,20 @@ public class CrmService : ICrmService
     {
         int a = 0, b = 0, d = 0;
         double sa = 0, sb = 0, sd = 0;
+
         foreach (var x in _repo.Customers)
         {
             if (x.Status == "Active") { a++; sa += x.DealValue; }
             else if (x.Status == "Lead") { b++; sb += x.DealValue; }
             else if (x.Status == "Lost") { d++; sd += x.DealValue; }
         }
+
         string r = "";
+
         if (a > 0) r += "Active: " + a + " st, snitt " + sa / a + "\n";
         if (b > 0) r += "Lead: " + b + " st, snitt " + sb / b + "\n";
         if (d > 0) r += "Lost: " + d + " st, snitt " + sd / d + "\n";
+
         Console.WriteLine(r);
         return r;
     }
@@ -111,8 +128,10 @@ public class CrmService : ICrmService
     public string ExportCsv()
     {
         var s = "id;namn;epost\n";
+
         foreach (var c in _repo.Customers)
             s += c.Id + ";" + c.Name + ";" + c.Email + "\n";
+
         return s;
     }
 }
