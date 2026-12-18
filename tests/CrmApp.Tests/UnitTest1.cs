@@ -33,13 +33,13 @@ public class PricingTests
     }
 
     [Fact]
-    public void Vip_customer_pays_105_for_a_price_of_100()
+    public void Vip_customer_pays_100_for_a_price_of_100()
     {
         var customer = new Customer { Type = "VIP" };
 
         var result = _calculator.Calculate(customer, 100);
 
-        Assert.Equal(105, result);
+        Assert.Equal(100, result);
     }
 
     [Fact]

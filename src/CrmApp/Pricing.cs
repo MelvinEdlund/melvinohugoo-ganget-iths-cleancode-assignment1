@@ -32,7 +32,7 @@ public class VipPricingRule : IPricingRule
 
     public double Calculate(double price)
     {
-        return price * (1 + PricingCalculator.VatRate) - price * 0.2;
+        return price * (1 + PricingCalculator.VatRate) * (1 - 0.2);
     }
 }
 
