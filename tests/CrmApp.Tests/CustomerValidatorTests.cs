@@ -21,6 +21,12 @@ public class CustomerValidatorTests
     }
 
     [Fact]
+    public void Email_without_domain_gives_ogiltig_epost()
+    {
+        Assert.Equal("Ogiltig e-post", CustomerValidator.Validate("Anna", "anna@"));
+    }
+
+    [Fact]
     public void Valid_customer_gives_no_error()
     {
         Assert.Equal("", CustomerValidator.Validate("Anna", "anna@example.test"));
