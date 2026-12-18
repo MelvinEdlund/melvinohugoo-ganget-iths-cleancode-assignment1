@@ -10,7 +10,13 @@ builder.Services.AddSingleton<IPricingRule, VipPricingRule>();
 builder.Services.AddSingleton<IPricingRule, StudentPricingRule>();
 builder.Services.AddSingleton<PricingCalculator>();
 builder.Services.AddSingleton<ICrmRepository>(_ => new InMemoryCrmRepository(Store.Customers, Store.Notes));
-builder.Services.AddScoped<ICrmService, CrmService>();
+builder.Services.AddScoped<CrmService>();
+
+builder.Services.AddScoped<ICrmService>(
+    sp => sp.GetRequiredService<CrmService>());
+
+builder.Services.AddScoped<INoteService>(
+    sp => sp.GetRequiredService<CrmService>());
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 

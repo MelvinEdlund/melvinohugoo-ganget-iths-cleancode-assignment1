@@ -18,31 +18,37 @@ public class StandardPricingRule : IPricingRule
 
 public class PremiumPricingRule : IPricingRule
 {
+    private const double DiscountRate = 0.1;
+
     public string CustomerType => "Premium";
 
     public double Calculate(double price)
     {
-        return (price - price * 0.1) * (1 + PricingCalculator.VatRate);
+        return (price - price * DiscountRate) * (1 + PricingCalculator.VatRate);
     }
 }
 
 public class VipPricingRule : IPricingRule
 {
+    private const double DiscountRate = 0.2;
+
     public string CustomerType => "VIP";
 
     public double Calculate(double price)
     {
-        return price * (1 + PricingCalculator.VatRate) - price * 0.2;
+        return price * (1 + PricingCalculator.VatRate) * (1 - DiscountRate);
     }
 }
 
 public class StudentPricingRule : IPricingRule
 {
+    private const double DiscountRate = 0.15;
+
     public string CustomerType => "Student";
 
     public double Calculate(double price)
     {
-        return (price - price * 0.15) * (1 + PricingCalculator.VatRate);
+        return (price - price * DiscountRate) * (1 + PricingCalculator.VatRate);
     }
 }
 
