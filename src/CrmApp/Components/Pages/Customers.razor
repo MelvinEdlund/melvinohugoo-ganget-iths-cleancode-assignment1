@@ -92,7 +92,7 @@
 
     private void Paginate()
     {
-        pageItems = all.Skip(page * 10).Take(9).ToList();
+        pageItems = all.Skip(page * 10).Take(10).ToList();
     }
 
     private void DoSearch()
@@ -161,7 +161,11 @@
             svc.Add(tmp);
             svc.SendWelcomeMail(tmp);
         }
-        catch { }
+        catch (InvalidOperationException ex)
+        {
+            msg = ex.Message;
+            return;
+        }
         msg = "Sparat!";
         name = ""; email = ""; company = ""; dealValue = 0;
         stats = svc.Stats();
